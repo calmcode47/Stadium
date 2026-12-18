@@ -16,12 +16,6 @@ This project both uses Gen AI as a development tool (prompt-driven work across t
 
 For a longer match-day walkthrough of the same rules, see [`SCENARIO.md`](./SCENARIO.md).
 
-## Live Deployment
-- Frontend: [https://stadium-frontend.netlify.app/](https://stadium-frontend.netlify.app/)
-- Backend API health: [https://stadium-backend-production.up.railway.app/api/health](https://stadium-backend-production.up.railway.app/api/health)
-- Backend API base URL: `https://stadium-backend-production.up.railway.app/api`
-- Backend WebSocket URL: `wss://stadium-backend-production.up.railway.app/ws`
-
 ## 1. Chosen Vertical
 Stadium / venue operations and tournament management for on-site operations staff and event control-room operators. These users need rapid situational awareness, high-density telemetry, and prioritized, explainable recommendations during live events to manage crowd congestion, security incidents, match delays, and tournament progression.
 
@@ -193,9 +187,9 @@ Frontend variables are documented in `frontend/.env.example`:
 ### Deployment Notes
 - Netlify is configured with `base = "frontend"`, `command = "npm run build"`, and `publish = "frontend/dist"` in `netlify.toml`.
 - Railway is configured for the backend service with Nixpacks and starts `node dist/src/server.js`.
-- The backend CORS origin is read from `FRONTEND_ORIGIN`; production uses the exact deployed Netlify URL: `https://stadium-frontend.netlify.app`.
-- The frontend API client reads `VITE_API_BASE_URL`; production uses `https://stadium-backend-production.up.railway.app/api`.
-- The frontend WebSocket client reads `VITE_WS_URL`; production uses `wss://stadium-backend-production.up.railway.app/ws`.
+- The backend reads `FRONTEND_ORIGIN` for CORS. Set it to the exact origin of the Netlify deployment.
+- Set `VITE_API_BASE_URL` to the Railway backend HTTPS URL ending in `/api`.
+- Set `VITE_WS_URL` to the Railway backend WebSocket URL using `wss://` and ending in `/ws`.
 - If Railway cold-starts the backend, the frontend shows loading/error states and then falls back to last-known demo data instead of rendering a blank screen.
 
 ### Execute Test Suites
